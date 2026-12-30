@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge — Personal Coding-Growth & Career-Readiness Tracker</title>
+  <meta name="description"
+    content="A personal coding-growth and career-readiness tracker guiding developers through Learn, Practice, Solve, Build, Commit, Review, and Compete." />
+
+  <!-- Modern Typography: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Core CSS Design Systems -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="mainSidebar">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-logo" style="text-decoration: none;">
+          <div class="brand-flame-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2c1.5 3 4 5 4 8a4 4 0 01-8 0c0-3 2.5-5 4-8zm0 18a7 7 0 01-7-7c0-2.3 1.2-4.4 3-5.6.5 1.5 1.7 2.6 3.2 2.6 1.8 0 3.3-1.5 3.3-3.3 1.8 1.4 2.5 3.5 2.5 5.3a7 7 0 01-7 7z" />
+            </svg>
+          </div>
+          <span>CodeForge</span>
+        </a>
+        <span class="brand-badge">PRO</span>
+      </div>
+
+      <nav class="nav-sections">
+        <div class="nav-label">Core Engine</div>
+        <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#questions" class="nav-item" id="nav-questions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span>Question Log</span>
+          <span class="nav-item-badge" id="navQuestionBadge">6</span>
+        </a>
+
+        <a href="#skills" class="nav-item" id="nav-skills">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Skill Tree</span>
+        </a>
+
+        <div class="nav-label">Build & Ship</div>
+        <a href="#projects" class="nav-item" id="nav-projects">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Projects</span>
+        </a>
+
+        <a href="#opportunities" class="nav-item" id="nav-opportunities">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Opportunities</span>
+        </a>
+
+        <a href="#roadmap" class="nav-item" id="nav-roadmap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 14 14"></polyline>
+          </svg>
+          <span>Career Roadmap</span>
+        </a>
+
+        <div class="nav-label">Meta & Insights</div>
+        <a href="#reflections" class="nav-item" id="nav-reflections">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Reflections</span>
+        </a>
+
+        <a href="#mentor" class="nav-item" id="nav-mentor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M12 2a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z">
+            </path>
+            <circle cx="9" cy="13" r="1"></circle>
+            <circle cx="15" cy="13" r="1"></circle>
+            <path d="M10 17h4"></path>
+          </svg>
+          <span>Forge AI Mentor</span>
+        </a>
+
+        <a href="#settings" class="nav-item" id="nav-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-summary">
+          <div class="user-avatar" id="userAvatarLetter">D</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebarUserName">Dibanshi</div>
+            <div class="user-mode-pill mode-normal" id="sidebarUserMode">Mode: Normal</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <main class="main-wrapper">
+      <!-- Top Sticky Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="page-title-group">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="page-subtitle" id="pageSubtitle">Today's plan, continuity heatmap, and capability score</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="header-streak-badge" title="Continuous active streak">
+            <span>🔥</span>
+            <span id="headerStreakCount"></span>
+          </div>
+
+          <a href="#mentor" class="header-btn" title="Open Forge AI Mentor">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forge-500)" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </a>
+
+          <a href="#settings" class="header-btn" title="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <section class="content-body" id="contentBody">
+        <div class="view-section active" id="view-dashboard"></div>
+        <div class="view-section" id="view-questions"></div>
+        <div class="view-section" id="view-skills"></div>
+        <div class="view-section" id="view-projects"></div>
+        <div class="view-section" id="view-opportunities"></div>
+        <div class="view-section" id="view-roadmap"></div>
+        <div class="view-section" id="view-reflections"></div>
+        <div class="view-section" id="view-mentor"></div>
+        <div class="view-section" id="view-settings"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       GLOBAL MODAL DIALOGS
+       ========================================================================= -->
+
+  <!-- 1. Add Question Modal -->
+  <div class="modal-backdrop" id="modal-add-question">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">+ Log Practice Problem</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <form id="formAddQuestion">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Problem Title</label>
+            <input type="text" class="form-input" id="aq_title" placeholder="e.g. Longest Palindromic Substring"
+              required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Platform</label>
+              <select class="form-select" id="aq_platform">
+                <option value="LeetCode">LeetCode</option>
+                <option value="CodeChef">CodeChef</option>
+                <option value="HackerRank">HackerRank</option>
+                <option value="Codeforces">Codeforces</option>
+                <option value="Custom">Custom / Interview</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select class="form-select" id="aq_difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Topic / Data Structure</label>
+              <input type="text" class="form-input" id="aq_topic" placeholder="e.g. Dynamic Programming / Strings"
+                required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="aq_status">
+                <option value="Solved" selected>Solved</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Review Later">Review Later</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Problem URL (Link-out only, copyright safe)</label>
+            <input type="url" class="form-input" id="aq_url" placeholder="https://leetcode.com/problems/..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Key Takeaway / Approach Notes</label>
+            <textarea class="form-textarea" id="aq_notes" rows="2"
+              placeholder="e.g. Expand around center O(n^2) time with O(1) space..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Edit Question Modal -->
+  <div class="modal-backdrop" id="modal-edit-question">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">Edit Problem Record</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <form id="formEditQuestion">
+        <input type="hidden" id="eq_id" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Problem Title</label>
+            <input type="text" class="form-input" id="eq_title" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Platform</label>
+              <select class="form-select" id="eq_platform">
+                <option value="LeetCode">LeetCode</option>
+                <option value="CodeChef">CodeChef</option>
+                <option value="HackerRank">HackerRank</option>
+                <option value="Codeforces">Codeforces</option>
+                <option value="Custom">Custom / Interview</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select class="form-select" id="eq_difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Topic / Data Structure</label>
+              <input type="text" class="form-input" id="eq_topic" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="eq_status">
+                <option value="Solved">Solved</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Review Later">Review Later</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Problem URL</label>
+            <input type="url" class="form-input" id="eq_url" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Approach Notes</label>
+            <textarea class="form-textarea" id="eq_notes" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Update Problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Schedule Intentional Break Day Modal -->
+  <div class="modal-backdrop" id="modal-schedule-break">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">🛡️ Schedule Intentional Break Day</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <form id="formScheduleBreak">
+        <div class="modal-body">
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Intentional rest protects your streak rather than breaking it. Breaks are tracked as pauses in your heatmap.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label">Break Date</label>
+            <input type="date" class="form-input" id="sb_date" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Break Category</label>
+            <select class="form-select" id="sb_type">
+              <option value="rest">Recovery & Mental Health Rest</option>
+              <option value="exam">College / Academic Exams</option>
+              <option value="project">Intensive Project Building Week</option>
+              <option value="vacation">Travel & Vacation</option>
+              <option value="personal">Personal / Family Commitment</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reason / Notes (Optional)</label>
+            <input type="text" class="form-input" id="sb_reason" placeholder="e.g. Midterm exam revision" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Schedule & Protect Streak</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Create Project Modal -->
+  <div class="modal-backdrop" id="modal-create-project">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">+ Start Engineering Project</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <form id="formCreateProject">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Project Name</label>
+            <input type="text" class="form-input" id="cp_name" placeholder="e.g. distributed-kv-store" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Problem Statement (What does this solve?)</label>
+            <input type="text" class="form-input" id="cp_problem"
+              placeholder="e.g. Distributed cache with Raft consensus protocol" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Project Description</label>
+            <textarea class="form-textarea" id="cp_desc" rows="2" placeholder="Brief technical summary..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tech Stack (comma-separated)</label>
+            <input type="text" class="form-input" id="cp_stack" placeholder="e.g. Go, gRPC, Docker, PostgreSQL" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">GitHub Repo URL</label>
+              <input type="url" class="form-input" id="cp_repo" placeholder="https://github.com/..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Live Demo URL</label>
+              <input type="url" class="form-input" id="cp_demo" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">First Milestone Title</label>
+            <input type="text" class="form-input" id="cp_milestone" placeholder="Phase 1: Architecture & Repo Setup"
+              value="Phase 1: Architecture & Setup" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Add Internship Modal -->
+  <div class="modal-backdrop" id="modal-add-internship">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">+ Track Internship Opening</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <form id="formAddInternship">
+        <div class="modal-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-input" id="ai_company" placeholder="e.g. Microsoft" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <input type="text" class="form-input" id="ai_role" placeholder="e.g. Software Engineering Intern"
+                required />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <input type="text" class="form-input" id="ai_location" placeholder="e.g. Seattle, WA"
+                value="Remote / On-site" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Compensation / Stipend</label>
+              <input type="text" class="form-input" id="ai_stipend" placeholder="e.g. $50/hr" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Application Deadline</label>
+              <input type="date" class="form-input" id="ai_deadline" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pipeline Status</label>
+              <select class="form-select" id="ai_status">
+                <option value="Interested">Interested</option>
+                <option value="Saved" selected>Saved</option>
+                <option value="Applied">Applied</option>
+                <option value="Assessment">Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Application Link</label>
+            <input type="url" class="form-input" id="ai_link" placeholder="https://careers..." />
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+              <input type="checkbox" id="ai_remote" checked style="accent-color: var(--forge-500);" />
+              Remote Eligible / Work from Home Option
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Notes & Prep Focus</label>
+            <input type="text" class="form-input" id="ai_notes"
+              placeholder="e.g. High focus on Distributed Systems & Graph Algorithms" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add to Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Add Hackathon Modal -->
+  <div class="modal-backdrop" id="modal-add-hackathon">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">+ Track Hackathon</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <form id="formAddHackathon">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Hackathon Name</label>
+            <input type="text" class="form-input" id="ah_name" placeholder="e.g. HackMIT 2026" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Organizer</label>
+              <input type="text" class="form-input" id="ah_organizer" placeholder="e.g. MLH / Devpost" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mode</label>
+              <select class="form-select" id="ah_mode">
+                <option value="Online">Online / Virtual</option>
+                <option value="In-Person">In-Person</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-input" id="ah_location" placeholder="e.g. Online / San Francisco, CA" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Registration Deadline</label>
+              <input type="date" class="form-input" id="ah_deadline" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Event Date</label>
+              <input type="date" class="form-input" id="ah_eventDate" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Team Size</label>
+              <input type="text" class="form-input" id="ah_teamSize" placeholder="e.g. 2 - 4 Members"
+                value="1 - 4 Members" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prize Pool / Perks</label>
+              <input type="text" class="form-input" id="ah_prize" placeholder="e.g. $15,000 + Cloud Credits" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Theme / Tracks</label>
+            <input type="text" class="form-input" id="ah_theme" placeholder="e.g. Generative AI, Web3, Climate Tech" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Website / Portal Link</label>
+              <input type="url" class="form-input" id="ah_link" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Initial Status</label>
+              <select class="form-select" id="ah_status">
+                <option value="Saved" selected>Saved</option>
+                <option value="Registered">Registered</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Won">Won</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add Hackathon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Capability Score Breakdown Modal -->
+  <div class="modal-backdrop" id="modal-capability-breakdown">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">Capability Score Breakdown</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="capabilityBreakdownBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 3-Day Restart Plan Modal -->
+  <div class="modal-backdrop" id="modal-restart-plan">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">🌱 Compassionate Restart Plan</div>
+        <button class="btn btn-ghost btn-sm btn-icon-only" data-action="close-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="restartPlanBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Got it, let's start
+          gently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Onboarding Wizard Modal (First-time) -->
+  <div class="modal-backdrop" id="modal-onboarding-wizard"></div>
+
+  <!-- Application Scripts (classic defer load so file:// and http:// both work) -->
+  <script defer src="js/store.js"></script>
+  <script defer src="js/capability.js"></script>
+  <script defer src="js/streak.js"></script>
+  <script defer src="js/onboarding.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/skills.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/opportunities.js"></script>
+  <script defer src="js/roadmap.js"></script>
+  <script defer src="js/reflections.js"></script>
+  <script defer src="js/mentor.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+
+</html>
